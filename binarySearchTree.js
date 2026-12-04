@@ -11,7 +11,10 @@ let repeat = true;
 
 clearScreen();
 
-const createNode = (data) => ({ data, left: null, right: null });
+const createNode = (data) => {
+    console.log(`✅ Inserted ${data}`);
+    return { data, left: null, right: null };
+};
 
 const insert = (root, data) => {
     if (root === null) {
