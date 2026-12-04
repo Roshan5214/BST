@@ -28,6 +28,17 @@ const insert = (root, data) => {
     return root;
 };
 
+const dispaly = (root) => {
+    if (root === null) {
+        return;
+    }
+    dispaly(root.left);
+    console.log(root.data);
+    dispaly(root.right);
+};
+
+const isTreeEmpty = (root) => root === null;
+
 let root = null;
 
 while (repeat) {
@@ -41,7 +52,11 @@ while (repeat) {
             break;
         case 2:
             clearScreen();
-            console.log(root);
+            if (isTreeEmpty(root)) {
+                console.log("Tree is empty");
+                break;
+            }
+            dispaly(root);
             break;
         case 3:
             clearScreen();
