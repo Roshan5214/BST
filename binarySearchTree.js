@@ -5,13 +5,30 @@ const showMenu = () => {
     console.log("1. Insert  2. Display  3. Search  4. Delete  0.Exit");
 };
 
-const clearScreen = () => {
-    console.clear();
-};
+const clearScreen = () => console.clear();
 
 let repeat = true;
 
 clearScreen();
+
+const createNode = (data) => ({ data, left: null, right: null });
+
+const insert = (root, data) => {
+    if (root === null) {
+        return createNode(data);
+    }
+
+    if (data < root.data) {
+        root.left = insert(root.left, data);
+        return root;
+    }
+
+    root.right = insert(root.right, data);
+
+    return root;
+};
+
+let root = null;
 
 while (repeat) {
     showMenu();
@@ -19,11 +36,12 @@ while (repeat) {
     switch (option) {
         case 1:
             clearScreen();
-            console.log("Insert");
+            const data = Number(prompt("Enter data: "));
+            root = insert(root, data);
             break;
         case 2:
             clearScreen();
-            console.log("Display");
+            console.log(root);
             break;
         case 3:
             clearScreen();
