@@ -49,6 +49,26 @@ const search = (root, data, path) => {
     return search(root.right, data, path + root.data + "-->");
 };
 
+const deleteNode = (root, data) => {
+    if (root === null) {
+        showMessage(`Can't delete, Data not found.`);
+        return null;
+    }
+
+    if (data === root.data) {
+        showMessage(`🚮 Deleted ${data}`);
+        return null;
+    }
+
+    if (data < root.data) {
+        root.left = deleteNode(root.left, data);
+        return root;
+    }
+
+    root.right = deleteNode(root.right, data);
+    return root;
+};
+
 const dispaly = (root) => {
     if (root === null) {
         return;
@@ -104,7 +124,11 @@ while (repeat) {
             break;
         case operations.DELETE:
             clearScreen();
-            console.log("Delete");
+            if (isTreeEmpty(root)) {
+                showMessage("Can't delete, Tree is empty");
+                break;
+            }
+            root = deleteNode(root, Number(prompt("Enter data: ")));
             break;
         case operations.EXIT:
             clearScreen();
