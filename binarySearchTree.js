@@ -4,7 +4,7 @@ const showMessage = (message) => console.log(message);
 
 const showMenu = () => {
     showMessage(`\n${"-".repeat(20)} BINARY SEARCH TREE ${"-".repeat(20)}`);
-    showMessage("1. Insert  2. Display  3. Search  4. Delete  0.Exit");
+    showMessage("1. Insert  2. Display  3. Search  4. Delete  9.Exit");
 };
 
 const clearScreen = () => console.clear();
@@ -57,12 +57,17 @@ const deleteNode = (root, data) => {
 
     if (data === root.data) {
         if (root.left !== null && root.right !== null) {
-            //Work in progress for this functionality
+            let next = root.right;
+            while (next.left !== null) {
+                next = next.left;
+            }
+            root.data = next.data;
+            root.right = deleteNode(root.right, next.data);
             return root;
         }
 
         const next = root.left || root.right;
-        showMessage(`🚮 Deleted ${data}`);
+        showMessage(`🚮 Deleted`);
         return next;
     }
 
@@ -94,7 +99,7 @@ while (repeat) {
         DISPLAY: 2,
         SEARCH: 3,
         DELETE: 4,
-        EXIT: 0,
+        EXIT: 9,
     };
 
     showMenu();
@@ -106,41 +111,51 @@ while (repeat) {
             clearScreen();
             root = insert(root, Number(prompt("Enter data: ")));
             break;
+
         case operations.DISPLAY:
             clearScreen();
+
             if (isTreeEmpty(root)) {
                 showMessage("Can't Display, Tree is empty");
                 break;
             }
+
             dispaly(root);
             break;
+
         case operations.SEARCH:
             clearScreen();
+
             if (isTreeEmpty(root)) {
                 showMessage("Can't search, Tree is empty");
                 break;
             }
+
             const path = search(root, Number(prompt("Enter data: ")), "");
             const message = path
                 ? `✅ Data found - ${path}`
                 : `❌ Data not found.`;
 
             showMessage(message);
-
             break;
+
         case operations.DELETE:
             clearScreen();
+
             if (isTreeEmpty(root)) {
                 showMessage("Can't delete, Tree is empty");
                 break;
             }
+
             root = deleteNode(root, Number(prompt("Enter data: ")));
             break;
+
         case operations.EXIT:
             clearScreen();
             showMessage("Program terminated");
             repeat = false;
             break;
+
         default:
             clearScreen();
             showMessage("🤨 Invalid option.");
