@@ -56,8 +56,14 @@ const deleteNode = (root, data) => {
     }
 
     if (data === root.data) {
+        if (root.left !== null && root.right !== null) {
+            //Work in progress for this functionality
+            return root;
+        }
+
+        const next = root.left || root.right;
         showMessage(`🚮 Deleted ${data}`);
-        return null;
+        return next;
     }
 
     if (data < root.data) {
