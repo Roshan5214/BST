@@ -63,16 +63,24 @@ const isTreeEmpty = (root) => root === null;
 let root = null;
 
 while (repeat) {
+    const operations = {
+        INSERT: 1,
+        DISPLAY: 2,
+        SEARCH: 3,
+        DELETE: 4,
+        EXIT: 0,
+    };
+
     showMenu();
 
     const option = Number(prompt("Enter option: "));
 
     switch (option) {
-        case 1:
+        case operations.INSERT:
             clearScreen();
             root = insert(root, Number(prompt("Enter data: ")));
             break;
-        case 2:
+        case operations.DISPLAY:
             clearScreen();
             if (isTreeEmpty(root)) {
                 showMessage("Can't Display, Tree is empty");
@@ -80,7 +88,7 @@ while (repeat) {
             }
             dispaly(root);
             break;
-        case 3:
+        case operations.SEARCH:
             clearScreen();
             if (isTreeEmpty(root)) {
                 showMessage("Can't search, Tree is empty");
@@ -94,14 +102,14 @@ while (repeat) {
             showMessage(message);
 
             break;
-        case 4:
+        case operations.DELETE:
             clearScreen();
             console.log("Delete");
             break;
-        case 0:
+        case operations.EXIT:
             clearScreen();
+            showMessage("Program terminated");
             repeat = false;
-            console.log("Program terminated");
             break;
         default:
             clearScreen();
